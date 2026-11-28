@@ -1,29 +1,25 @@
-# Bundle patch: mount the Claude Code persona rewrite.
+# Bundle patch: mount the working-style prompt rewrite.
 #
-# Every key below is a Config field of lib/index.js (plain object, no
+# Every key below is a Config field of lib/index.js (a plain object, no
 # Schemastery schema, so unknown keys pass through untouched).
 - insert:
     - id: optimized-persona
       name: dsh-optimized-persona
       config:
         enabled: true
-        # Sections that survive the rewrite, by name prefix. Tool docs, the MCP
-        # list, the harness identity line, the model line, file references and
-        # the free-search engine list are kept; all other deployment prose is
-        # replaced by prompts/optimized-persona.md.
-        keepPrefixes:
-          - 'tool:'
-          - 'mcp-'
-          - 'harness:identity'
-          - 'deployment:persona-prefix'
-          - 'context:'
-          - 'ui:deliverable'
-          - 'free-search:'
-        # Set to a section name to force-drop it even if a keep prefix matches.
+        # Prefixes of sections this plugin removes before inserting its own
+        # block. The default drops the deployment's persona suffix, which is the
+        # only text this plugin replaces; every other section - tool docs, MCP
+        # servers, the harness identity line, the model line, plan and team
+        # policy, file references, other plugins' contributions - stays exactly
+        # as assembled. A keep-list would silently delete a stranger's section.
+        dropPrefixes:
+          - 'deployment:persona-suffix'
+        # Section names to drop even when they match a drop prefix.
         dropNames: []
         # Where the block lands: after the last anchor present.
         insertAfter:
           - 'harness:identity'
           - 'deployment:persona-prefix'
-        # Log the names of replaced sections once per distinct set.
+        # Log the names of dropped sections once per distinct set.
         logDropped: true

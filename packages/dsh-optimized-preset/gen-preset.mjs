@@ -76,9 +76,18 @@ fs.writeFileSync(path.join(OUT, 'cordis.patch.yml'), yml);
 fs.writeFileSync(pkgPath, JSON.stringify({
   name: 'dsh-optimized-preset',
   version: current.version ?? '1.0.0',
-  private: true,
   type: 'module',
+  description: 'Three DeepSeek Harness agent presets — Optimized, Optimized · 独立, Optimized · 协作 — with the standard tool set and the optimized working-style prompt; no tool is removed.',
+  keywords: ['dsh', 'dsh-bundle', 'agent-preset', 'prompt', 'optimized'],
   license: 'Apache-2.0',
+  files: ['cordis.patch.yml', 'README.md'],
+  repository: {
+    type: 'git',
+    url: 'https://github.com/MangoTechKSP/dsh-prompt-optimization.git',
+    directory: 'packages/dsh-optimized-preset',
+  },
+  bugs: { url: 'https://github.com/MangoTechKSP/dsh-prompt-optimization/issues' },
+  homepage: 'https://github.com/MangoTechKSP/dsh-prompt-optimization#readme',
   dsh: { bundle: { patch: './cordis.patch.yml' } },
 }, null, 2) + '\n');
 
